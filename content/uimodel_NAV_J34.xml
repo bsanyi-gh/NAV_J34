@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<WebUIModel csempeMod="MENU" id="NAV_J34" info="Kérelem a jövedéki biztosíték készfizető kezesként történő teljesítésének engedélyezéséhez" mainDocumentId="NAV_J34" major="1" minor="19" mukodesiMod="NORMAL" name="NAV_J34" templateType="single" tipus="KERELEM" webDefaultLength="4" webInfo="Kérelem a jövedéki biztosíték készfizető kezesként történő teljesítésének engedélyezéséhez" webName="NAV_J34" webOnell="false">
+<WebUIModel csempeMod="MENU" id="NAV_J34" info="Kérelem a jövedéki biztosíték készfizető kezesként történő teljesítésének engedélyezéséhez" mainDocumentId="NAV_J34" major="1" minor="20" mukodesiMod="NORMAL" name="NAV_J34" templateType="single" tipus="KERELEM" webDefaultLength="4" webInfo="Kérelem a jövedéki biztosíték készfizető kezesként történő teljesítésének engedélyezéséhez" webName="NAV_J34" webOnell="false">
     <Form id="NAV_J34" name="NAV_J34" webDefaultLength="4" webInfo="Kérelem a jövedéki biztosíték készfizető kezesként történő teljesítésének engedélyezéséhez" webName="NAV_J34">
         <Assistants>
             <AssistantItem id="ROOT_ASSISTANTITEM" leaf="false" name="Mezők hozzáadása" pos="0"/>
@@ -223,7 +223,7 @@
                 </Layout>
             </Layout>
         </FieldGroup>
-        <FieldGroup chainId="120035" chainView="VERTICAL" defaultGroup="false" index="4" maxCount="50" nextId="120036" toggleSwitch="false" type="DYNAMIC" visualType="open" webHelp="G_120036.html" fgroupType="NORMAL" id="120036" name="Pénzügyi biztosíték adatai" wId="FG6">
+        <FieldGroup chainId="120035" chainView="HORIZONTAL" defaultGroup="false" index="4" maxCount="50" nextId="120036" toggleSwitch="false" type="DYNAMIC" visualType="open" webHelp="G_120036.html" fgroupType="NORMAL" id="120036" name="Pénzügyi biztosíték adatai" wId="FG6">
             <Fid>0CXXXXB002A</Fid>
             <Fid>0CXXXXC0114ZA</Fid>
             <Fid>44041</Fid>
@@ -242,7 +242,7 @@
             <Fid>120041</Fid>
             <Fid>0CXXXXC012A</Fid>
             <Fid>120025</Fid>
-            <EnabledView>VERTICAL</EnabledView>
+            <EnabledView>HORIZONTAL</EnabledView>
             <Layout type="GROUP" wId="FG6_G1">
                 <Layout type="INLINE" wId="FG6_G1_I1">
                     <Layout fixGrid="false" grid="1" type="INLINE_GROUP" wId="FG6_G1_I1_IG1">
@@ -3698,7 +3698,6 @@
             <Value>Királyszentistván;8195</Value>
             <Value>Litér;8196</Value>
             <Value>Veszprém;8200</Value>
-            <Value>Nagyvázsony;8200</Value>
             <Value>Veszprém;8201</Value>
             <Value>Veszprém;8202</Value>
             <Value>Veszprém;8204</Value>
@@ -4995,15 +4994,18 @@
         </Menu>
         <Message id="1" msgLevel="warning">
             <CalcId>101</CalcId>
-            <Msg>kitöltött ( IKTATO.BIZTIP ) and ( not ( in ( IKTATO.BIZTIP , "N" , "S" , "T" ) ) ) (Hibakód=&lt;101/&gt;)</Msg>
+            <CalcId>98</CalcId>
+            <Msg>[Készpénzben nyújtott jövedéki biztosíték adatok] A Készpénzben nyújtott jövedéki biztosíték adatok főmenű akkor tölthető, ha a kérelem jellege Új vagy Módosítás!  (Hibakód=&lt;M058&gt;)</Msg>
         </Message>
         <Message id="2" msgLevel="warning">
             <CalcId>102</CalcId>
-            <Msg>kitöltött ( IKTATO.BIZTIP ) and ( not ( in ( IKTATO.BIZTIP , "N" , "S" , "T" ) ) ) (Hibakód=&lt;102/&gt;)</Msg>
+            <CalcId>99</CalcId>
+            <Msg>[Pénzügyi jövedéki biztosíték adatok] A Pénzügyi jövedéki biztosíték adatok főmenű akkor tölthető, ha a kérelem jellege Új vagy Módosítás! (Hibakód=&lt;M059&gt;)</Msg>
         </Message>
         <Message id="3" msgLevel="warning">
             <CalcId>100</CalcId>
-            <Msg>kitöltött ( IKTATO.BIZTIP ) and IKTATO.BIZTIP = "S" (Hibakód=&lt;100/&gt;)</Msg>
+            <CalcId>50</CalcId>
+            <Msg>[Székhelyváltozás] A Székhelyváltozás főmenüt akkor kell kitölteni, ha a kérelem jellege Székhelyváltozás! (Hibakód=&lt;M060&gt;)</Msg>
         </Message>
         <Message id="4" msgLevel="warning">
             <CalcId>103</CalcId>
@@ -5079,141 +5081,135 @@
             <CalcId>100003</CalcId>
             <Msg>[Nyomtatvány] Verziokontroll=1</Msg>
         </Message>
-        <Message id="22" msgLevel="warning">
-            <CalcId>50</CalcId>
-            <CalcId>98</CalcId>
-            <CalcId>99</CalcId>
-            <Msg>(Hibakód=&lt;m006&gt;)</Msg>
-        </Message>
-        <Message id="23" msgLevel="fatalerror">
+        <Message id="22" msgLevel="fatalerror">
             <CalcId>83</CalcId>
             <Msg>[Azonosító adatok] A Kérelem jellege mező kitöltése kötelező!  (Hibakód=&lt;M017&gt;)</Msg>
         </Message>
-        <Message id="24" msgLevel="fatalerror">
+        <Message id="23" msgLevel="fatalerror">
             <CalcId>84</CalcId>
             <Msg>[Azonosító adatok] Az adózó adószámát kötelező kitölteni!  (Hibakód=&lt;M004&gt;)</Msg>
         </Message>
-        <Message id="25" msgLevel="fatalerror">
+        <Message id="24" msgLevel="fatalerror">
             <CalcId>3</CalcId>
             <Msg>[Azonosító adatok] Az adózó adószáma hibás!  (Hibakód=&lt;M005&gt;)</Msg>
         </Message>
-        <Message id="26" msgLevel="fatalerror">
+        <Message id="25" msgLevel="fatalerror">
             <CalcId>79</CalcId>
             <Msg>[Azonosító adatok] Kezességvállalási engedélyszám formátuma hibás!  (Hibakód=&lt;M016&gt;)</Msg>
         </Message>
-        <Message id="27" msgLevel="fatalerror">
+        <Message id="26" msgLevel="fatalerror">
             <CalcId>93</CalcId>
             <Msg>[Azonosító adatok] A jogelőd engedélyszáma formátumhibás!  (Hibakód=&lt;M021&gt;)</Msg>
         </Message>
-        <Message id="28" msgLevel="fatalerror">
+        <Message id="27" msgLevel="fatalerror">
             <CalcId>96</CalcId>
             <Msg>[Bejelentés azonosítása] Ha a  Jogelőd engedélyszámát  beírta, akkor a Jogutódlást is ki kell tölteni!  (Hibakód=&lt;M007&gt;)</Msg>
         </Message>
-        <Message id="29" msgLevel="fatalerror">
+        <Message id="28" msgLevel="fatalerror">
             <CalcId>85</CalcId>
             <Msg>[Azonosító adatok] A Neve mező kitöltése kötelező!  (Hibakód=&lt;M018&gt;)</Msg>
         </Message>
-        <Message id="30" msgLevel="fatalerror">
+        <Message id="29" msgLevel="fatalerror">
             <CalcId>86</CalcId>
             <Msg>[Azonosító adatok] Az irányítószám megadása kötelező!  (Hibakód=&lt;M001&gt;)</Msg>
         </Message>
-        <Message id="31" msgLevel="fatalerror">
+        <Message id="30" msgLevel="fatalerror">
             <CalcId>52</CalcId>
             <Msg>[Azonosító adatok] Az irányítószám  legalább négy számjegyű!  (Hibakód=&lt;M002&gt;)</Msg>
         </Message>
-        <Message id="32" msgLevel="fatalerror">
+        <Message id="31" msgLevel="fatalerror">
             <CalcId>87</CalcId>
             <Msg>[Azonosító adatok] A  város, község nevét kötelező kitölteni!  (Hibakód=&lt;M003&gt;)</Msg>
         </Message>
-        <Message id="33" msgLevel="fatalerror">
+        <Message id="32" msgLevel="fatalerror">
             <CalcId>59</CalcId>
             <Msg>[Azonosítás] A közterület nevét kötelező kitölteni!  (Hibakód=&lt;M015&gt;)</Msg>
         </Message>
-        <Message id="34" msgLevel="fatalerror">
+        <Message id="33" msgLevel="fatalerror">
             <CalcId>88</CalcId>
             <Msg>[Azonosítás] A közterület jellegét kötelező kitölteni!  (Hibakód=&lt;M019&gt;)</Msg>
         </Message>
-        <Message id="35" msgLevel="fatalerror">
+        <Message id="34" msgLevel="fatalerror">
             <CalcId>89</CalcId>
             <Msg>[Azonosítás] A házszám kitöltése kötelező!  (Hibakód=&lt;M020&gt;)</Msg>
         </Message>
-        <Message id="36" msgLevel="fatalerror">
+        <Message id="35" msgLevel="fatalerror">
             <CalcId>97</CalcId>
             <Msg>[Bejelentés azonosítása] Ha a Hivatkozott ügyszámot kitöltötte, akkor a Hiánypótlást jelölni kell!  (Hibakód=&lt;M009&gt;)</Msg>
         </Message>
-        <Message id="37" msgLevel="fatalerror">
+        <Message id="36" msgLevel="fatalerror">
             <CalcId>94</CalcId>
             <Msg>[Aláírás] Az adóazonosító jel CDV hibás!  (Hibakód=&lt;M022&gt;)</Msg>
         </Message>
-        <Message id="38" msgLevel="fatalerror">
+        <Message id="37" msgLevel="fatalerror">
             <CalcId>95</CalcId>
             <Msg>[Aláírás] A bejelentés azonosító kitöltése kötelező, ha azonosítás nélkül jelentkezett be vagy a nyomtatványt papíron nyújtja be!  (Hibakód=&lt;M023&gt;)</Msg>
         </Message>
-        <Message id="39" msgLevel="fatalerror">
+        <Message id="38" msgLevel="fatalerror">
             <CalcId>66</CalcId>
             <Msg>[Pénzügyi biztosíték adatai] A Művelet mező kitöltése kötelező!  (Hibakód=&lt;M042&gt;)</Msg>
         </Message>
-        <Message id="40" msgLevel="fatalerror">
+        <Message id="39" msgLevel="fatalerror">
             <CalcId>67</CalcId>
             <Msg>[Pénzügyi biztosíték adatai] A Jelleg mező kitöltése kötelező!  (Hibakód=&lt;M043&gt;)</Msg>
         </Message>
-        <Message id="41" msgLevel="fatalerror">
+        <Message id="40" msgLevel="fatalerror">
             <CalcId>69</CalcId>
             <Msg>[Pénzügyi biztosíték adatai] A Pénzgyi biztosíték azonosító mező kitöltése kötelező!  (Hibakód=&lt;M045&gt;)</Msg>
         </Message>
-        <Message id="42" msgLevel="fatalerror">
+        <Message id="41" msgLevel="fatalerror">
             <CalcId>68</CalcId>
             <Msg>[Pénzügyi biztosíték adatai] A Pénzgyi biztosítékot nyújtó megnevezése mező kitöltése kötelező!  (Hibakód=&lt;M044&gt;)</Msg>
         </Message>
-        <Message id="43" msgLevel="fatalerror">
+        <Message id="42" msgLevel="fatalerror">
             <CalcId>18</CalcId>
             <Msg>[Pénügyi biztosíték adatai] Pénzügyi biztosítékot nyújtó külföldi bankszámlaszám (IBAN) fromátuma nem megfelelő!  (Hibakód=&lt;M037&gt;)</Msg>
         </Message>
-        <Message id="44" msgLevel="fatalerror">
+        <Message id="43" msgLevel="fatalerror">
             <CalcId>70</CalcId>
             <Msg>[Pénzügyi biztosíték adatai] A Pénzgyi biztosíték Összege mező kitöltése kötelező!  (Hibakód=&lt;M046&gt;)</Msg>
         </Message>
-        <Message id="45" msgLevel="fatalerror">
+        <Message id="44" msgLevel="fatalerror">
             <CalcId>54</CalcId>
             <Msg>[Pénzügyi biztosíték adatok] Az érvényesség kezdete dátum formátuma hibás!  (Hibakód=&lt;M038&gt;)</Msg>
         </Message>
-        <Message id="46" msgLevel="fatalerror">
+        <Message id="45" msgLevel="fatalerror">
             <CalcId>63</CalcId>
             <Msg>[Pénzügyi biztosíték adatok] Az érvényesség kezdetét kötelező kitölteni, ha a művelet új vagy módosítás!  (Hibakód=&lt;M039&gt;)</Msg>
         </Message>
-        <Message id="47" msgLevel="fatalerror">
+        <Message id="46" msgLevel="fatalerror">
             <CalcId>55</CalcId>
             <Msg>[Pénzügyi biztosíték adatok] Az érvényesség vége dátum formátuma hibás!  (Hibakód=&lt;M040&gt;)</Msg>
         </Message>
-        <Message id="48" msgLevel="fatalerror">
+        <Message id="47" msgLevel="fatalerror">
             <CalcId>64</CalcId>
             <Msg>[Pénzügyi biztosíték adatok] Az érvényesség végét kötelező kitölteni, ha a művelet új vagy módosítás!  (Hibakód=&lt;M041&gt;)</Msg>
         </Message>
-        <Message id="49" msgLevel="fatalerror">
+        <Message id="48" msgLevel="fatalerror">
             <CalcId>39</CalcId>
             <Msg>[Székhelyváltozás] Székhelyváltozás bejelentésekor az Új székhely adatai mezőcsoportban az irányítószám kitöltése kötelező!  (Hibakód=&lt;M050&gt;)</Msg>
         </Message>
-        <Message id="50" msgLevel="fatalerror">
+        <Message id="49" msgLevel="fatalerror">
             <CalcId>57</CalcId>
             <Msg>[Új székhely adatai] Az irányítószám  legalább négy számjegyű!  (Hibakód=&lt;M051&gt;)</Msg>
         </Message>
-        <Message id="51" msgLevel="fatalerror">
+        <Message id="50" msgLevel="fatalerror">
             <CalcId>40</CalcId>
             <Msg>[Székhelyváltozás] Székhelyváltozás bejelentésekor az Új székhely adatai mezőcsoportban a város/község kitöltése kötelező!  (Hibakód=&lt;M052&gt;)</Msg>
         </Message>
-        <Message id="52" msgLevel="fatalerror">
+        <Message id="51" msgLevel="fatalerror">
             <CalcId>42</CalcId>
             <Msg>[Új székhely adatai] Az Új székhely adatai mezőcsoportban a közterület neve mező kitöltése kötelező!   (Hibakód=&lt;M056&gt;)</Msg>
         </Message>
-        <Message id="53" msgLevel="fatalerror">
+        <Message id="52" msgLevel="fatalerror">
             <CalcId>41</CalcId>
             <Msg>[Új székhely adatai] Az Új székhely adatai mezőcsoportban a közterület jellege mező kitöltése kötelező!   (Hibakód=&lt;M055&gt;)</Msg>
         </Message>
-        <Message id="54" msgLevel="fatalerror">
+        <Message id="53" msgLevel="fatalerror">
             <CalcId>43</CalcId>
             <Msg>[Új székhely adatai] Az Új székhely adatai mezőcsoportban a házszám mező kitöltése kötelező!   (Hibakód=&lt;M057&gt;)</Msg>
         </Message>
-        <Message id="55" msgLevel="error">
+        <Message id="54" msgLevel="error">
             <CalcId>100008</CalcId>
             <CalcId>100007</CalcId>
             <CalcId>100004</CalcId>
